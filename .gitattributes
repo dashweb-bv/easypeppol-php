@@ -1,0 +1,8 @@
+# What a customer does not get with the package.
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/CONTRIBUTING.md export-ignore
+/SECURITY.md export-ignore
+/phpunit.xml export-ignore
+/tests export-ignore

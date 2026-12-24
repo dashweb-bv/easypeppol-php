@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    bootstrap="vendor/autoload.php"
+    cacheDirectory=".phpunit.cache"
+    colors="true"
+    failOnAllIssues="true"
+>
+    <testsuites>
+        <testsuite name="easypeppol">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <!-- Shows the arguments in a stack trace, where the key could be. -->
+        <ini name="zend.exception_ignore_args" value="0"/>
+    </php>
+</phpunit>
