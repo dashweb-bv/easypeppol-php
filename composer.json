@@ -16,9 +16,10 @@
     "credit-note",
     "xml",
     "pdf",
-    "api-client"
+    "api-client",
+    "sdk"
   ],
-  "homepage": "https://www.budgetinvoice.com/developers",
+  "homepage": "https://www.budgetinvoice.com/developers/easypeppol/php",
   "license": "MIT",
   "authors": [
     {

@@ -23,7 +23,7 @@ namespace EasyPeppol;
  */
 class Operations
 {
-    protected const USER_AGENT = 'easypeppol-php/1.4.0';
+    protected const USER_AGENT = 'easypeppol-php/1.5.0';
 
     public function __construct(protected readonly Http $http)
     {
