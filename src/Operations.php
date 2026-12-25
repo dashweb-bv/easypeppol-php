@@ -23,7 +23,7 @@ namespace EasyPeppol;
  */
 class Operations
 {
-    protected const USER_AGENT = 'easypeppol-php/1.3.1';
+    protected const USER_AGENT = 'easypeppol-php/1.4.0';
 
     public function __construct(protected readonly Http $http)
     {
@@ -121,7 +121,7 @@ class Operations
      * 3. Compare `review.invoice` with the PDF and approve it with `POST /v1/peppol/invoice/{submissionId}/approve`, with corrections when something is wrong. From then on it goes like any other invoice: `sending`, and then `delivered`, `failed` or `unconfirmed`.
      *
      * **Sending immediately**
-     * - We read a PDF with AI, which can make mistakes, and an invoice that was sent cannot be taken back. That is why `sendImmediately` is `false` by default.
+     * - We can make mistakes when we read a PDF, and an invoice that was sent cannot be taken back. That is why `sendImmediately` is `false` by default.
      * - With `sendImmediately` `true`, the invoice goes out without your approval, but only when our checks find nothing: the lines add up to the total on the PDF, the sender is your company, the number was not sent before, the customer receives invoices on Peppol and your balance is enough. Otherwise it still waits for your approval, so always handle `awaiting_approval`.
      * - These checks do not see every mistake, such as a wrong description or due date.
      *
