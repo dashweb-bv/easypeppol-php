@@ -23,7 +23,7 @@ jobs:
     name: Set the tag
     needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 40
     permissions:
       contents: write
     steps:
@@ -44,9 +44,23 @@ jobs:
             echo '::error::There is no version in src/Operations.php'
             exit 1
           fi
-          # A tag never moves: a version that customers have must not change.
-          if git ls-remote --exit-code --tags origin "refs/tags/v$version"; then
-            echo "Version $version has a tag"
-            exit 0
-          fi
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$version" -f sha="$GITHUB_SHA"
+          on_packagist() {
+            curl -sf -m 60 https://repo.packagist.org/p2/easypeppol/easypeppol.json |
+              jq -e --arg version "v$version" '.packages[] | any(.version == $version)'
+          }
+          refs="repos/$GITHUB_REPOSITORY/git/refs"
+          for pause in 60 300 900; do
+            on_packagist && exit 0
+            # A tag never moves: a version that customers have must not change.
+            if git ls-remote --exit-code --tags origin "refs/tags/v$version"; then
+              # Packagist missed it. It reads all tags again when one comes or
+              # goes, and skips this one, because it is not a version.
+              gh api "$refs" -f ref=refs/tags/packagist -f sha="$GITHUB_SHA" || true
+              gh api -X DELETE "$refs/tags/packagist" || true
+            else
+              gh api "$refs" -f ref="refs/tags/v$version" -f sha="$GITHUB_SHA" || true
+            fi
+            echo "Looking on Packagist in $pause seconds"
+            sleep "$pause"
+          done
+          on_packagist
