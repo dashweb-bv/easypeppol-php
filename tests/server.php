@@ -15,8 +15,8 @@ $answers = json_decode(file_get_contents("$folder/answers"), true);
 $answer = array_shift($answers);
 file_put_contents("$folder/answers", json_encode($answers));
 if ($answer === null) {
-    // Without an answer the request hangs.
-    sleep(2);
+    // Without an answer the request hangs, longer than a test waits.
+    sleep(7);
     return;
 }
 http_response_code($answer['status']);

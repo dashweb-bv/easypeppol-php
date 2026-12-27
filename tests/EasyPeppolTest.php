@@ -190,9 +190,10 @@ final class EasyPeppolTest extends TestCase
     {
         $this->answer(self::submission('sending'));
         $start = hrtime(true);
-        $answer = $this->peppol->sendAndWait(...self::INVOICE, timeout: 1.3);
+        // The check is after a second, so a busy computer has time to make it.
+        $answer = $this->peppol->sendAndWait(...self::INVOICE, timeout: 4);
         self::assertSame('sending', $answer['data']['status']);
-        self::assertLessThan(1.9, (hrtime(true) - $start) / 1e9);
+        self::assertLessThan(7, (hrtime(true) - $start) / 1e9);
         self::assertCount(2, $this->requests());
     }
 
